@@ -1,0 +1,26 @@
+!
+hostname RTR-BLR-01
+!
+ntp server 10.0.0.1
+ntp server 10.0.0.2
+!
+interface GigabitEthernet0/0
+ description Uplink to Core
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Connection to Access
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+!
+access-list 100 permit ip 10.0.0.0 0.255.255.255 any
+access-list 100 permit ip 192.168.0.0 0.0.255.255 any
+!
+snmp-server community public RO
+snmp-server community private RW
+!
+logging host 192.168.1.100
+logging trap informational
+!
+end
